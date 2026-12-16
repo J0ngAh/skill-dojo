@@ -1,0 +1,9 @@
+# Gemini as a /spar reviewer: read-only, enforced. gemini.sh, next to this file, passes it with `--policy`.
+# The default headless plan policy allows exit_plan_mode, which would let the reviewer leave plan mode and
+# edit the repo it is judging. User-tier rules outrank the defaults.
+
+[[rule]]
+toolName = ["exit_plan_mode", "write_file", "replace", "run_shell_command"]
+decision = "deny"
+priority = 900
+denyMessage = "You are a read-only /spar reviewer: no edits, no shell, no leaving plan mode."

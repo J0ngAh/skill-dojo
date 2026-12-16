@@ -1,0 +1,16 @@
+name: ci
+on:
+  pull_request:
+    paths-ignore: ['**.md', 'LICENSE']
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'LICENSE']
+concurrency: {group: '${{ github.workflow }}-${{ github.ref }}', cancel-in-progress: true}
+permissions:
+  contents: read
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash tests/test_spar_gemini.sh

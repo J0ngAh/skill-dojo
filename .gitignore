@@ -1,0 +1,5 @@
+# Per-repo Gemini key and spar transcripts never leave the machine
+.gemini/
+.spar/
+.plans/
+.claude/
